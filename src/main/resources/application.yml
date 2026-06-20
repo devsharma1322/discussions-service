@@ -36,12 +36,11 @@ management:
         enabled: true
 
 app:
-  base-url: ${APP_BASE_URL:http://localhost:3000}
-  email:
-    from: ${APP_EMAIL_FROM:noreply@example.com}
-    resend-api-key: ${RESEND_API_KEY:}
+  base-url: ${APP_BASE_URL:http://localhost:5173}
+  cors:
+    allowed-origin: ${APP_CORS_ALLOWED_ORIGIN:http://localhost:5173}
 
 engage:
   auth:
-    secret: ${ENGAGE_AUTH_SECRET:dev-only-secret-replace-me-please-32bytes}
+    secret: ${ENGAGE_AUTH_SECRET:dev-only-secret-please-change-me-32bytes-min!!}
     expiration: ${ENGAGE_AUTH_EXPIRATION:7d}
