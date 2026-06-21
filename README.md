@@ -4,18 +4,20 @@ Java 21 + Spring Boot REST API for AnonCircles. Auth (JWT `engage-auth`), circle
 
 ## Run locally
 
+> **First time on this machine?** Follow **[../SETUP.md](../SETUP.md)** — it walks through installing JDK 21, Postgres, configuring all 4 `.env` files, and booting every service in order. The instructions below assume that's already done.
+
 ```bash
-# 1. Start Postgres
-docker compose up -d
-
-# 2. Copy env template and fill in secrets
-cp .env.example .env
-
-# 3. Boot the service (uses Maven Wrapper, no local Maven needed)
+# Already configured .env and have Postgres running? Just boot:
+set -a; source .env; set +a
 ./mvnw spring-boot:run
 ```
 
 Service listens on `http://localhost:4001`. Liveness: `GET /actuator/health`.
+
+### Postgres options
+
+- **Native (recommended)** — `brew services start postgresql@16 && createdb anoncircles` (no Docker needed)
+- **Docker** — `docker compose up -d` (requires Docker Desktop installed)
 
 ## Layout
 
